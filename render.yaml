@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: rbc-squad-dashboard
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /health
+    disk:
+      name: rbc-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/rbc.sqlite3
+      - key: COOKIE_SECURE
+        value: "1"
